@@ -1,0 +1,48 @@
+# ========================
+# Python cache
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+
+# ========================
+# Virtual environment
+# ========================
+venv/
+env/
+
+# ========================
+# Model files
+# ========================
+*.pth
+*.pt
+*.h5
+*.ckpt
+
+# ========================
+# Dataset files
+# ========================
+*.csv
+*.zip
+*.tar.gz
+data/
+datasets/
+dataset.csv
+# (If your dataset.csv is SMALL and you want to keep it,
+# then REMOVE *.csv from here)
+
+# ========================
+# Logs & temp
+# ========================
+*.log
+
+# ========================
+# Jupyter
+# ========================
+.ipynb_checkpoints/
+
+# ========================
+# OS files
+# ========================
+.DS_Store
+Thumbs.db
