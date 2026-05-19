@@ -8,49 +8,35 @@ import json
 import random
 from torch.nn.utils.rnn import pad_sequence
 
-
-# --------------------
-# DEVICE
-# --------------------
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Using device:", device)
 
-# --------------------
-# LOAD DATA
-# --------------------
 df = pd.read_csv("dataset.csv")
 df = df.sample(n=50000, random_state=42)
 
 kaithi_texts = df["kaithi"].astype(str).tolist()
 hindi_texts = df["hindi"].astype(str).tolist()
 
-# --------------------
-# VOCAB
-# --------------------
+
 all_text = "".join(kaithi_texts + hindi_texts)
 chars = sorted(list(set(all_text)))
 
 char2idx = {c: i for i, c in enumerate(chars)}
 idx2char = {i: c for c, i in char2idx.items()}
 
-# Save vocab
+
 with open("vocab.json", "w", encoding="utf-8") as f:
     json.dump(char2idx, f, ensure_ascii=False)
 
 vocab_size = len(chars)
 
-# --------------------
-# ENCODE / DECODE
-# --------------------
 def encode(text):
     return [char2idx[c] for c in text]
 
 def decode(indices):
     return "".join([idx2char[i] for i in indices])
 
-# --------------------
-# MODEL
-# --------------------
+
 class Seq2Seq(nn.Module):
     def __init__(self, vocab_size, hidden_size=128):
         super().__init__()
@@ -66,10 +52,8 @@ class Seq2Seq(nn.Module):
 
 model = Seq2Seq(vocab_size).to(device)
 
-# --------------------
-# PAD INDEX
-# --------------------
-PAD_IDX = 0  # use 0 as padding
+
+PAD_IDX = 0  
 
 criterion = nn.CrossEntropyLoss(ignore_index=PAD_IDX)
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
@@ -77,20 +61,18 @@ optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 epochs = 10
 BATCH_SIZE = 64
 
-# --------------------
-# PREPARE DATA
-# --------------------
+
 pairs = list(zip(kaithi_texts, hindi_texts))
 
 def create_batch(batch):
     x_batch = [torch.tensor(encode(k)) for k, _ in batch]
     y_batch = [torch.tensor(encode(h)) for _, h in batch]
 
-    # pad separately first
+    
     x_batch = pad_sequence(x_batch, batch_first=True, padding_value=PAD_IDX)
     y_batch = pad_sequence(y_batch, batch_first=True, padding_value=PAD_IDX)
 
-    # 🔥 make both same length
+   
     max_len = max(x_batch.size(1), y_batch.size(1))
 
     if x_batch.size(1) < max_len:
@@ -103,9 +85,7 @@ def create_batch(batch):
 
     return x_batch.to(device), y_batch.to(device)
 
-# --------------------
-# TRAINING LOOP
-# --------------------
+
 for epoch in range(epochs):
     total_loss = 0
 
@@ -128,8 +108,6 @@ for epoch in range(epochs):
 
     print(f"Epoch {epoch+1}, Loss: {total_loss:.4f}")
 
-# --------------------
-# SAVE MODEL
-# --------------------
+
 torch.save(model.state_dict(), "model.pth")
 print("Model saved!")

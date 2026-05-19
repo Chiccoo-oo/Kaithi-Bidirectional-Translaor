@@ -8,7 +8,6 @@ import os
 
 app = FastAPI(title="Kaithi Translator API")
 
-# Models for request/response
 class TranslationRequest(BaseModel):
     text: str
 
@@ -32,7 +31,6 @@ async def h_to_k(request: TranslationRequest):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# Mount static files
 if os.path.exists("static"):
     app.mount("/", StaticFiles(directory="static", html=True), name="static")
 

@@ -1,23 +1,17 @@
 import torch
 import json
 
-# --------------------
-# DEVICE
-# --------------------
+
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-# --------------------
-# LOAD VOCAB
-# --------------------
+
 with open("vocab.json", "r", encoding="utf-8") as f:
     char2idx = json.load(f)
 
 idx2char = {int(v): k for k, v in char2idx.items()}
 vocab_size = len(char2idx)
 
-# --------------------
-# MODEL
-# --------------------
+
 import torch.nn as nn
 
 class Seq2Seq(nn.Module):
@@ -36,9 +30,7 @@ model = Seq2Seq(vocab_size).to(device)
 model.load_state_dict(torch.load("model.pth", map_location=device))
 model.eval()
 
-# --------------------
-# FUNCTIONS
-# --------------------
+
 def encode(text):
     return [char2idx.get(c, 0) for c in text]
 
