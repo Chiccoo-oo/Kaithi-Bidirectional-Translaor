@@ -1,5 +1,4 @@
-torch
-pandas
 fastapi
 uvicorn
-jinja2
+pydantic
+torch
