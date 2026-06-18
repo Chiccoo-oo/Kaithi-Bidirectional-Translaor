@@ -4,6 +4,8 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-Machine%20Learning-ee4c2c)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
 
+**🔴 Live Demo:** [https://kaithi-bidirectional-translaor-1.onrender.com/](https://kaithi-bidirectional-translaor-1.onrender.com/)
+
 A comprehensive deep learning service and web application designed to transliterate text between the historical **Kaithi script** and modern **Devenagari (Hindi)**.
 
 This project bridges the gap between ancient manuscript reading and modern NLP by leveraging a custom PyTorch-based Sequence-to-Sequence (Seq2Seq) model, deployed behind a highly scalable FastAPI REST backend.
